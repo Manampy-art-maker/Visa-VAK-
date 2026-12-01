@@ -2,25 +2,45 @@
  "name": "VISA",
  "short_name": "VISA",
  "description": "Arrêtés, décisions et avenants du Service du Personnel (fonctionne sans internet)",
+ "lang": "fr",
  "id": "./index.html",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
- "orientation": "portrait",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
  "background_color": "#ffffff",
  "theme_color": "#1f4e79",
+ "categories": [
+  "productivity",
+  "business"
+ ],
  "icons": [
   {
    "src": "icon-192.png",
    "sizes": "192x192",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
   },
   {
    "src": "icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }

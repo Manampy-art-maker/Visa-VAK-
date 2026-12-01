@@ -580,7 +580,7 @@ document.addEventListener('click',e=>{if(e.target.id==='inst'&&dip){dip.prompt()
 function offState(){
  const o=$('ofs');
  const net=()=>navigator.onLine===false?'Tsy misy internet izao: mandeha ihany ny application.':'';
- if(location.protocol==='file:'){o.textContent='Mandeha mivantana avy amin\'ny rakitra — tsy mila internet mihintsy. '+net();return}
+ if(location.protocol==='file:'){o.textContent='Mandeha mivantana avy amin\'ny rakitra — tsy mila internet mihintsy (tsy azo apetraka amin\'ny fomba ity; jereo ny "Fametrahana").'+net();return}
  if(!('serviceWorker' in navigator)){o.textContent=net();return}
  o.textContent='Sokafy indray mandeha miaraka amin\'ny internet mba hitahiry azy ao amin\'ny finday.';
  navigator.serviceWorker.ready.then(()=>{o.textContent='Voatahiry ao amin\'ny finday: azo ampiasaina tsy misy internet. '+net()}).catch(()=>{});
@@ -591,6 +591,7 @@ function home(){
  h+=Object.keys(FAM).map(k=>{const F=FAM[k];return F.vars.length<2?'<button class="fb fam" data-o="'+k+'|'+F.vars[0]+'">'+E(F.l)+'</button>'
   :'<details class="fam"><summary>'+E(F.l)+'</summary><div class="vs">'+F.vars.map(v=>'<button data-o="'+k+'|'+v+'">'+E(VAR[v].l)+'</button>').join('')+'</div></details>'}).join('');
  h+='<details class="fam wide"><summary>Pièces à fournir — karazana hafa</summary><div class="vs">'+PCSX.map(x=>'<div class="px"><b>'+E(x[0])+'</b><ul>'+x[1].map(i=>'<li>'+E(i)+'</li>').join('')+'</ul></div>').join('')+'</div></details>';
+ h+='<details class="fam wide"><summary>Fametrahana (ordinatera / finday)</summary><div class="vs"><div class="px"><b>Ordinatera (Chrome / Edge)</b><ul><li>Sokafy ny adiresy <b>https</b> (GitHub Pages) amin\'ny Chrome na Edge.</li><li>Tsindrio ny sary <b>Install</b> eo amin\'ny adiresy, na menu ⋮ → <i>Cast, save and share → Install page as app</i> (Chrome) / <i>Apps → Install this site as an app</i> (Edge).</li><li>Tsy mety apetraka raha sokafana avy amin\'ny rakitra (file://) na http tsy voatahiry.</li></ul></div><div class="px"><b>Raha tsy afaka apetraka</b><ul><li>Ampiasao ny <b>VISA.bat</b> (Windows) ao anaty zip: misokatra toy ny application, tsy mila internet.</li></ul></div><div class="px"><b>Finday Android</b><ul><li>Chrome → ⋮ → <i>Ajouter à l\'écran d\'accueil / Installer l\'application</i>.</li></ul></div></div></details>';
  $('home').innerHTML=h;
 }
 function openDoc(k,v){

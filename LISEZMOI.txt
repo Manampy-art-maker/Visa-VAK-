@@ -1,0 +1,19 @@
+VISA - Arrêtés, décisions et avenants (tsy mila internet)
+
+A) FAMETRAHANA AMIN'NY ORDINATERA (misy icône VISA)
+1. Apetraho ireo rakitra ao amin'ny GitHub Pages (adiresy https://...github.io/...), ao anaty lahatahiry misaraka amin'ny CBMan.
+2. Sokafy io adiresy io amin'ny Google Chrome na Microsoft Edge.
+3. Eo amin'ny adiresy (ankavanana) misy sary "Install / Installer" (ordinatera kely misy tondro). Tsindrio.
+   Raha tsy hita: Chrome -> menu (⋮) -> "Cast, save and share" -> "Install page as app".
+   Edge -> menu (...) -> "Apps" -> "Install this site as an app".
+4. Hita ao amin'ny Start / Bureau ny "VISA" ary mandeha tsy misy internet aorian'izay.
+Fanamarihana: tsy mety apetraka ny application raha sokafana avy amin'ny rakitra (file://) na amin'ny adiresy http tsy voatahiry (tsy https).
+
+B) RAHA TSY AFAKA APETRAKA (tsy mila internet mihintsy, Windows)
+1. Ataovy ao anaty lahatahiry iray ireo rakitra rehetra (index.html, VISA.bat, ...).
+2. Tsindrio indroa ny VISA.bat: misokatra amin'ny fenêtre toy ny application (Edge na Chrome).
+3. Azonao atao shortcut eo amin'ny Bureau ny VISA.bat (clic droit -> Envoyer vers -> Bureau).
+Raha tsy misy Edge/Chrome dia mivoha amin'ny navigateur mahazatra ny index.html.
+
+C) FINDAY ANDROID
+Chrome -> menu (⋮) -> "Ajouter à l'écran d'accueil" / "Installer l'application".
