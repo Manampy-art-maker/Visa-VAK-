@@ -17,3 +17,8 @@ Raha tsy misy Edge/Chrome dia mivoha amin'ny navigateur mahazatra ny index.html.
 
 C) FINDAY ANDROID
 Chrome -> menu (⋮) -> "Ajouter à l'écran d'accueil" / "Installer l'application".
+
+D) RAHA TSY MIVOAKA NY "INSTALL" AMIN'NY CHROME (ordinatera)
+Antony mahazo: misy application hafa (ohatra CBMan) manana "id" mitovy ao amin'ny manifest.json ("id": "./index.html"), ka Chrome mihevitra fa ilay application iray ihany ny VISA. Ny VISA dia manana id manokana izao ("visa-avancement-arretes").
+Azo atao: ovay ny "id" ao amin'ny manifest.json an'ny application tsirairay mba hisaraka (ohatra "cbman", "courrier", "journal"), dia Ctrl+Shift+R.
+Fanamarinana: Chrome -> F12 -> Application -> Manifest -> "Identity": tsy tokony hitovy ny "App ID" amin'ny application roa.

@@ -3,7 +3,7 @@
  "short_name": "VISA",
  "description": "Arrêtés, décisions et avenants du Service du Personnel (fonctionne sans internet)",
  "lang": "fr",
- "id": "./index.html",
+ "id": "visa-avancement-arretes",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
