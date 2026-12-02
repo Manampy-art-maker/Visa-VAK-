@@ -41,6 +41,7 @@ button.r{background:#fbe4e4;color:#a22;padding:6px 10px;font-size:13px}
 .sheet .gap{margin-top:9pt}
 .sheet .lg{display:block;margin:0 auto 6px;width:1.85in;height:auto}
 .sheet .t{font-size:11pt}
+.sheet sup{font-size:70%;line-height:0;vertical-align:super}
 .sheet .a{text-align:justify;text-indent:10mm;margin-top:6pt}
 .sheet table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8pt}
 .sheet th,.sheet td{border:1px solid #000;padding:3px 4px;font-size:10pt;vertical-align:middle}
@@ -177,18 +178,19 @@ const dl=v=>{if(!v)return '';const[y,m,d]=v.split('-');return d+' '+M[+m-1]+' '+
 const ds=v=>{if(!v)return '';const[y,m,d]=v.split('-');return d+'/'+m+'/'+y};
 const dots=(v,n)=>v&&v.trim()?E(v.trim()):'.'.repeat(n||15);
 const dd=(v,n)=>v?dl(v):'.'.repeat(n||11);
+const sup=t=>t.replace(/(\d+)(ère|er|ème)\b/g,'$1<sup>$2</sup>');
 const up=s=>s.charAt(0).toUpperCase()+s.slice(1),lo=s=>s.charAt(0).toLowerCase()+s.slice(1);
 
 /* ---------- Grilles / indice ---------- */
-const CL={STO:{l:'Stagiaire',n:0,k:'STOE'},'2C':{l:'2ème classe',n:3},'1C':{l:'1ère classe',n:3},PR:{l:'Classe principale',n:3},EX:{l:'Classe exceptionnelle',n:2}};
-const ordn=n=>n==1?'1er échelon':n+'ème échelon';
+const CL={STO:{l:'Stagiaire',n:0,k:'STOE'},'2C':{l:'2ème Classe',n:3},'1C':{l:'1ère Classe',n:3},PR:{l:'Classe principale',n:3},EX:{l:'Classe exceptionnelle',n:2}};
+const ordn=n=>n==1?'1er Échelon':n+'ème Échelon';
 const ECH=['',ordn(1),ordn(2),ordn(3)];
 const CATS=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 const GV=g=>{const c=g.colonnes,ci=c.findIndex(x=>/^CODE GRADE$/i.test(x)),ai=c.findIndex(x=>/ANNEE/i.test(x));return{ci,ai,v:c.map((_,i)=>i).filter(i=>i&&i!==ci&&i!==ai)}};
 function codeParts(c){
  let m;c=String(c).trim();
  if(/^(ST[O0]E|STAG)$/i.test(c))return['Stagiaire'];
- if(m=c.match(/^([12])C(\d)E$/))return[(m[1]==1?'1ère':'2ème')+' classe',ordn(+m[2])];
+ if(m=c.match(/^([12])C(\d)E$/))return[(m[1]==1?'1ère':'2ème')+' Classe',ordn(+m[2])];
  if(m=c.match(/^PR(\d)E$/))return['Classe principale',ordn(+m[1])];
  if(m=c.match(/^EX(\d)E$/))return['Classe exceptionnelle',ordn(+m[1])];
  return[c];
@@ -348,7 +350,7 @@ function table(K){
   const ch=v==='m'||v==='a';
   const val=v==='x'?a.tot:(ch&&a.bv&&a.bv.trim()?a.bv:a.ba);
   const dcell=ds(a.eff)+(X?'<br>'+(ch&&a.bt?a.bt+'=':X)+(val&&val.trim()?E(val.trim()):'.......'):'');
-  const c3=five?[a.grade].concat(lab(a)).filter(x=>x&&x.trim()).map(E).join(' - '):E(a.indice);
+  const c3=five?sup(lab(a).filter(x=>x&&x.trim()).map(E).join(' - ')):E(a.indice);
   return '<tr><td class="l">'+c1+'</td><td class="m">'+E(a.im)+'</td><td class="m">'+c3+'</td>'+(five?'<td class="m">'+E(a.indice)+'</td>':'')+'<td class="m">'+dcell+'</td></tr>';
  }).join('');
  return '<table><colgroup>'+col+'</colgroup><tr><th>'+h1+'</th><th>IM</th><th>'+h3+'</th>'+(five?'<th>INDICE</th>':'')+'<th>DATE D\'EFFET</th></tr>'+rows+'</table>';
@@ -431,7 +433,7 @@ function sheetMEF(){
 function catLabel(a){if(isSp(a)){const g=GRILLES[+a.g],m=GV(g);return m.v.length>1&&a.cat!==''?g.colonnes[+a.cat]:''}return a.cat||''}
 function sheetAvenant(){
  const a=S.ag[0],im=a.im&&a.im.trim()?E(a.im):'……..',ind=a.indice&&a.indice.trim()?E(a.indice):'……',nm=[a.nom,a.pren].filter(x=>x&&x.trim()).map(E).join(' ')||'………………';
- const civ=ER('civ','Monsieur/Madame'),cc='IM '+im+' contractuel EFA de la catégorie '+(E(catLabel(a))||'…….')+', '+(lab(a).filter(x=>x&&x.trim()).map(E).join(' - ')||'…….')+' Indice : '+ind+'-FOP';
+ const civ=ER('civ','Monsieur/Madame'),cc='IM '+im+' contractuel EFA de la catégorie '+(E(catLabel(a))||'…….')+', '+sup(lab(a).filter(x=>x&&x.trim()).map(E).join(' - ')||'…….')+' Indice : '+ind+'-FOP';
  return '<div class="sheet av"><img class="lg" src="'+LOGO+'" alt="">'
  +'<table><colgroup><col style="width:36%"><col style="width:64%"></colgroup><tr>'
  +'<td><p class="c"><b>MINISTERE DE L\'INTERIEUR<br>ET DE LA DECENTRALISATION<br>**************<br>PREFECTURE D\'ANTSIRABE<br>**************</b></p><br><br>BUDGET GENERAL<br>CHAPITRE : '+ER('chap','……….')+'<br><br><br>VISAS :<br><br><br>-FIN N° '+ed('vfN','……')+' du '+ed('vfD','……')+'<br><br>-CF N° '+ed('vcN','……')+' du '+ed('vcD','……')+'<br><br><br><u>LE CONTRACTANT</u></td>'
@@ -500,7 +502,7 @@ function agents(){
   }
   const XLb=k=>NT&&FXL[k]?FXL[k]:XL(S.var,k);
   return '<div class="ag" data-i="'+i+'"><div class="ah"><span>Agent '+(i+1)+'</span>'+(S.ag.length>1&&!NT?'<button class="r" data-del="'+i+'">Fafao</button>':'')+'</div><div class="g">'
-  +t('nom',mef?'Nom':'Anarana sy fanampiny',1)+(mef?t('pren','Prénoms',1):'')+t('im',mef?'Matricule (IM)':'IM')+t('grade','Grade')+gr
+  +t('nom',mef?'Nom':'Anarana sy fanampiny',1)+(mef?t('pren','Prénoms',1):'')+t('im',mef?'Matricule (IM)':'IM')+(['bonif','cnp','iir'].indexOf(S.fam)>=0?t('grade','Grade'):'')+gr
   +t('indice','Indice (auto)')
   +'<div class="f hint'+(a.na?' warn':'')+'">'+(a.na?"Tsy misy indice ho an'ity safidy ity. Soraty raha ilaina.":"Mameno ho azy rehefa feno ny safidy. Azo ovaina ihany ny indice.")+'</div>'
   +xf.map(k=>k==='bt'?'<div class="f"><label>'+XL(S.var,k)+'</label><select data-a="bt">'+opt('','— (BACons/BA ou AC)',!a.bt)+(S.var==='a'?['BA','AC']:['BACons','AC']).map(x=>opt(x,x,a.bt===x)).join('')+'</select></div>':t(k,XLb(k),1)).join('')
